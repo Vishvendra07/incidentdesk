@@ -1,0 +1,54 @@
+name: IncidentDesk CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: incident
+          POSTGRES_PASSWORD: incident
+          POSTGRES_DB: incidentdesk
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U incident -d incidentdesk"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://incident:incident@localhost:5433/incidentdesk
+      JWT_SECRET: ci-only-demo-key
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - name: Start API for browser acceptance
+        run: |
+          node --import tsx server/index.ts > api.log 2>&1 &
+          echo $! > api.pid
+          for i in $(seq 1 60); do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:4000/incidents || true)
+            if [ "$code" = "401" ]; then exit 0; fi
+            sleep 1
+          done
+          cat api.log
+          exit 1
+      - run: npm run test:e2e -- --project=chromium
+      - run: npm run test:e2e:structured -- --project=chromium
+      - name: Stop API before restart recovery case
+        if: always()
+        run: if [ -f api.pid ]; then kill "$(cat api.pid)" || true; fi
+      - run: npm run test:e2e:restart -- --project=chromium

@@ -1,0 +1,52 @@
+{
+  "name": "incidentdesk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "next dev -p 3000",
+    "dev:api": "tsx watch server/index.ts",
+    "start": "next start -p 3000",
+    "build": "next build && tsc --noEmit",
+    "demo:record": "node scripts/record-demo.mjs",
+    "test:e2e": "playwright test e2e/incident.spec.ts",
+    "test:e2e:structured": "playwright test e2e/structured-write.spec.ts",
+    "test:e2e:restart": "playwright test e2e/server-restart.spec.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/jwt": "^10.2.9",
+    "@hocuspocus/provider": "^2.15.2",
+    "@hocuspocus/server": "^2.15.2",
+    "@tanstack/react-virtual": "^3.13.12",
+    "@tiptap/extension-collaboration": "^2.11.5",
+    "@tiptap/extension-collaboration-cursor": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "fastify": "^5.2.1",
+    "idb": "^8.0.2",
+    "next": "^15.2.4",
+    "pg": "^8.13.3",
+    "postcss": "^8.5.34",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "y-indexeddb": "^9.0.12",
+    "yjs": "^13.6.24"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.58.2",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "concurrently": "^9.1.2",
+    "prettier": "^3.10.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
+  }
+}

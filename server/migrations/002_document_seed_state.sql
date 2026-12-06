@@ -1,0 +1,1 @@
+ALTER TABLE docs ADD COLUMN IF NOT EXISTS seeded boolean NOT NULL DEFAULT false;

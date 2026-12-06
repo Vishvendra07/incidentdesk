@@ -1,0 +1,9 @@
+node_modules
+.next
+playwright-report
+test-results
+artifacts/
+docker-compose.override.yml
+.env*
+*.tsbuildinfo
+work-audit.json

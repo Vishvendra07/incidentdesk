@@ -1,0 +1,30 @@
+{
+  "project": "IncidentDesk",
+  "test": "virtualizes and pages across 100,000 log records",
+  "status": "passed",
+  "browserProject": "chromium",
+  "runStartedAtUtc": "2026-12-06T05:42:19.556Z",
+  "testDurationMs": 4155,
+  "sourceHeadAtRun": "550371c",
+  "metrics": {
+    "totalSyntheticLogRecords": 100000,
+    "loadedLogRecords": 200,
+    "targetRecord": 50000,
+    "scrollToTargetElapsedMs": 82,
+    "filterQuery": "order-worker",
+    "filterLoadedWindowElapsedMs": 63,
+    "mountedRowsAtTarget": 34,
+    "mountedRowLimit": 60,
+    "chromiumUsedJsHeapBytes": {
+      "beforeScroll": 64000000,
+      "afterScroll": 64000000,
+      "afterFilter": 64000000
+    }
+  },
+  "limits": [
+    "Single local Chromium browser run.",
+    "Filter applies to the loaded 200-record window.",
+    "Heap values are browser-reported usedJSHeapSize reads without forced garbage collection.",
+    "This is not a production capacity or memory benchmark."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "host Next.js and Fastify with actual local PostgreSQL",
+  "backend_commit": "52cd222",
+  "frontend_commit": "5ee827a",
+  "browser_spec_commit": "b5a0c60",
+  "chromium_tests_passed": 9,
+  "focused_additional_engines": {
+    "firefox": {
+      "passed": true,
+      "seconds": 13.1
+    },
+    "webkit": {
+      "passed": true,
+      "seconds": 8.1
+    }
+  },
+  "separate_host_restart": {
+    "passed": true,
+    "seconds": 12
+  },
+  "structured_write_test": {
+    "selected_target": "synthetic INC-4827 task t1",
+    "network_partition": "browser API requests blocked while the local frontend could reload",
+    "queued_before_any_write": true,
+    "queue_survived_reload": true,
+    "reused_idempotency_key": true,
+    "reused_expected_revision": true,
+    "acknowledged_one_revision_increment": true,
+    "original_task_value_restored": true
+  }
+}

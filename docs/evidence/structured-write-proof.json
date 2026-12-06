@@ -1,0 +1,22 @@
+{
+  "scope": "Actual Fastify API using isolated local PostgreSQL",
+  "concurrent_same_key_task_statuses": [
+    200,
+    200
+  ],
+  "concurrent_incident_expected_revision_statuses": [
+    200,
+    409
+  ],
+  "stale_record_status": 409,
+  "changed_payload_same_key_status": 409,
+  "observer_status": 403,
+  "cross_tenant_status": 404,
+  "persisted_after_api_process_restart": true,
+  "unique_audit_and_receipt_rows": {
+    "receipts": 2,
+    "audit": 2,
+    "task_revision": 2,
+    "incident_revision": 2
+  }
+}

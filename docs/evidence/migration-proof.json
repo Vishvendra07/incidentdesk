@@ -1,0 +1,34 @@
+{
+  "scope": "Actual local PostgreSQL with fresh and pre-ledger scratch databases",
+  "simultaneous_startup_attempts_per_database": 3,
+  "repeated_startup_after_concurrency": 1,
+  "fresh": {
+    "versions": [
+      "001_initial.sql",
+      "002_document_seed_state.sql",
+      "003_structured_writes.sql"
+    ],
+    "counts": {
+      "users": 5,
+      "incidents": 3,
+      "tasks": 5
+    },
+    "legacyRecord": null
+  },
+  "existing": {
+    "versions": [
+      "001_initial.sql",
+      "002_document_seed_state.sql",
+      "003_structured_writes.sql"
+    ],
+    "counts": {
+      "users": 5,
+      "incidents": 3,
+      "tasks": 5
+    },
+    "legacyRecord": {
+      "body": "010203",
+      "seeded": false
+    }
+  }
+}
