@@ -2,7 +2,7 @@
 
 ## Review the release
 
-[Portfolio case study](https://vishvendrabhoomidi.com/work/incidentdesk) · [Evidence and walkthrough](RELEASE.md) · [GitHub release](https://github.com/Vishvendra07/incidentdesk/releases/tag/v0.1.2)
+[Portfolio case study](https://vishvendrabhoomidi.com/work/incidentdesk) · [Evidence and walkthrough](RELEASE.md) · [GitHub release](https://github.com/Vishvendra07/incidentdesk/releases/tag/v0.1.3)
 
 
 IncidentDesk is a collaborative incident response workspace: incident investigation notes, live presence, responder tasks, runbooks, activity, and a virtualized log explorer.
